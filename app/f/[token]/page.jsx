@@ -33,8 +33,9 @@ export default async function GuestFormPage({ params }) {
           <h1>{form.title}</h1>
           {form.description && <p className="muted">{form.description}</p>}
           <p className="muted">
-            Du bist als Gast eingeladen, die folgenden Datenfelder zu kommentieren und Änderungen
-            vorzuschlagen. Der Admin entscheidet, welche Vorschläge umgesetzt werden.
+            {form.status === 'approved'
+              ? 'Dieses Formular wurde final freigegeben und ist schreibgeschützt. Du siehst hier den finalen Stand.'
+              : 'Du bist als Gast eingeladen, die folgenden Datenfelder zu kommentieren und Änderungen vorzuschlagen. Der Admin entscheidet, welche Vorschläge umgesetzt werden.'}
           </p>
         </div>
 
@@ -50,6 +51,7 @@ export default async function GuestFormPage({ params }) {
                 Aktueller Wert: <span className="mono">{field.value || '(leer)'}</span>
               </p>
 
+              {form.status === 'open' && (
               <form action={bind(guestProposalAction, token, field.id)} className="row">
                 <div>
                   <label htmlFor={`author-${field.id}`}>Dein Name (optional)</label>
@@ -67,6 +69,7 @@ export default async function GuestFormPage({ params }) {
                   <button type="submit">Änderung vorschlagen</button>
                 </div>
               </form>
+              )}
 
               {proposals.length > 0 && (
                 <>
@@ -81,6 +84,7 @@ export default async function GuestFormPage({ params }) {
                           <strong>{c.author}:</strong> {c.body}
                         </p>
                       ))}
+                      {form.status === 'open' && (
                       <form action={bind(guestCommentAction, token, p.id)} className="row" style={{ marginTop: 6 }}>
                         <div style={{ maxWidth: 200 }}>
                           <input name="author" type="text" placeholder="Dein Name (optional)" />
@@ -92,6 +96,7 @@ export default async function GuestFormPage({ params }) {
                           <button type="submit" className="secondary small">Kommentieren</button>
                         </div>
                       </form>
+                      )}
                     </div>
                   ))}
                 </>

@@ -94,6 +94,14 @@ export default async function AdminFormPage({ params }) {
             const fieldProposals = form.proposals.filter((p) => p.field_id === field.id);
             return (
               <div className="field-block" key={field.id}>
+                {form.status !== 'draft' ? (
+                  <p>
+                    <strong>{field.label}</strong> ({field.field_type}
+                    {field.required ? ', Pflichtfeld' : ''}) – Wert:{' '}
+                    <span className="mono">{field.value || '(leer)'}</span> – Fim-Key:{' '}
+                    <span className="mono">{field.fim_key}</span>
+                  </p>
+                ) : (
                 <form action={bind(updateFieldAction, id, field.id)} className="row">
                   <div>
                     <label>Bezeichnung</label>
@@ -121,6 +129,7 @@ export default async function AdminFormPage({ params }) {
                     <button formAction={bind(deleteFieldAction, id, field.id)} className="danger small">Löschen</button>
                   </div>
                 </form>
+                )}
 
                 {fieldProposals.map((p) => (
                   <div className="comment" key={p.id}>
