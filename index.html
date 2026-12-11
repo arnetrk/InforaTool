@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InforaTool – Formulare feldweise abstimmen</title>
+  <meta name="description" content="InforaTool: SaaS zum feldweisen Abstimmen von Formularen über Gastzugänge mit Export in das Fim-Repository-Format.">
+  <style>
+    :root {
+      --orange: #f7a600;
+      --orange-dark: #dd9200;
+      --orange-soft: rgba(247, 166, 0, 0.14);
+      --ink: #101828;
+      --muted: #667085;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --border: #eaecf0;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+      --shadow-lg: 0 8px 24px rgba(16, 24, 40, 0.12);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+    .hero { box-shadow: var(--shadow-lg); text-align: center; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 12px; font-size: 36px; letter-spacing: -0.02em; }
+    .hero p { margin: 0 auto 24px; max-width: 620px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .btn:hover { background: var(--orange-dark); }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn.secondary:hover { background: var(--bg); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .grid .card h2 { margin: 0 0 8px; font-size: 17px; }
+    .grid .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .note { margin-top: 24px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .note code, pre code {
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 13px;
+    }
+    pre {
+      background: #101828;
+      color: #e4e7ec;
+      padding: 16px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    pre code { background: none; border: none; padding: 0; color: inherit; }
+    footer { text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--orange-dark); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card hero">
+      <span class="hero-badge">Infora GmbH</span>
+      <h1>InforaTool</h1>
+      <p>
+        Formulare feldweise über Gastzugänge abstimmen: Admins erstellen und bearbeiten
+        Formulare, Gäste schlagen Änderungen pro Datenfeld vor und kommentieren sie. Nach der
+        finalen Freigabe wird das Formular in das Fim-Repository-Format exportiert.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/arnetrk/InforaTool">Repository auf GitHub</a>
+        <a class="btn secondary" href="https://github.com/arnetrk/InforaTool/blob/main/MASTERPROMPT.md">Spezifikation lesen</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Admin</h2>
+        <p>Formulare anlegen und bearbeiten, Datenfelder definieren, Share-Links für Gäste erzeugen, Vorschläge als umgesetzt/nicht umgesetzt markieren und final freigeben.</p>
+      </div>
+      <div class="card">
+        <h2>Gast</h2>
+        <p>Nur über öffentlichen Share-Link (<code>/f/&lt;token&gt;</code>): freigegebene Formulare ansehen, pro Datenfeld Änderungsvorschläge mit Kommentar einreichen und diskutieren.</p>
+      </div>
+      <div class="card">
+        <h2>Fim-Export</h2>
+        <p>Nach der finalen Freigabe wird das Formular auf die Fim-Datenfelder gemappt und als JSON exportiert – inklusive aller Eigenschaften für das Fim-Portal.</p>
+      </div>
+    </div>
+
+    <div class="card note">
+      <h2 style="margin: 0 0 8px; font-size: 17px;">Lokal starten</h2>
+      <p style="margin: 0 0 12px;">
+        Diese Seite ist eine statische Vorschau für GitHub Pages. Die eigentliche Anwendung ist
+        eine dynamische Next.js-App mit Datenbank und kann daher nicht direkt auf GitHub Pages
+        laufen – lokal oder auf einem Node-Hosting (z.&nbsp;B. Vercel) schon:
+      </p>
+      <pre><code>npm install
+npm run dev    # → http://localhost:3000</code></pre>
+      <p style="margin: 12px 0 0;">
+        Admin-Login unter <code>/admin/login</code> (Passwort via <code>ADMIN_PASSWORD</code>,
+        Dev-Default <code>admin123</code>). Datenbank: SQLite unter <code>data/infora.db</code>.
+      </p>
+    </div>
+
+    <footer>
+      <a href="https://github.com/arnetrk/InforaTool">arnetrk/InforaTool</a> · Infora GmbH
+    </footer>
+  </main>
+</body>
+</html>
